@@ -1,0 +1,13 @@
+crop,method,period,S1_km2,S2_km2,S3_km2,N_km2,better_km2,worse_km2,4_of_5_models_agree_pct,S1_S2_lowest_model_km2,S1_S2_highest_model_km2
+maize,limit,today,23,2364,11063,15030,,,,,
+maize,limit,ssp245,0,2435,11269,14776,503,224,95.5,1768,2450
+maize,ahp,today,2721,13528,6694,5537,,,,,
+maize,ahp,ssp245,2295,17120,7572,1493,7343,559,87.3,18558,19937
+apple,limit,today,0,38,723,27719,,,,,
+apple,limit,ssp245,0,0,145,28335,26,645,100.0,0,1
+apple,ahp,today,44,1553,25953,930,,,,,
+apple,ahp,ssp245,3,518,26814,1145,546,1878,98.5,320,695
+maize,limit,ssp585,0,2425,11178,14877,817,649,90.0,406,2433
+maize,ahp,ssp585,2445,18467,7488,80,10294,676,84.5,19352,21525
+apple,limit,ssp585,0,0,89,28391,21,693,99.8,0,1
+apple,ahp,ssp585,2,372,26670,1436,546,2317,98.6,131,605

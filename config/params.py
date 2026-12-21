@@ -142,4 +142,19 @@ AHP = {
     "maize": [[2, 3, 3, 4, 5], [2, 2, 3, 4], [1, 2, 3], [2, 3], [2]],
     "apple": [[3, 3, 4, 5, 5], [1, 2, 3, 3], [2, 3, 3], [2, 2], [1]],
 }
-FUTURE = {}
+FUTURE = {
+    # The five models of ISIMIP3b: Frieler et al. (2026), Geosci. Model Dev. 19, 4095-4135
+    # (doi 10.5194/gmd-19-4095-2026), section 3.1: independent models whose climate
+    # sensitivity covers the mean and range of CMIP6
+    "models": ["GFDL-ESM4", "IPSL-CM6A-LR", "MPI-ESM1-2-HR", "MRI-ESM2-0", "UKESM1-0-LL"],
+    "reference": ("historical", 1995, 2014),
+    "scenarios": {"ssp245": (2041, 2060), "ssp585": (2041, 2060)},
+    # The dataset has impossible single days (up to 4,000 mm), mostly in May and October.
+    # Daily model rain is cut at the wettest CHIRPS day of 2001-2024 on the same 0.25° cells
+    "max_day_mm": 120,
+    "max_rain_ratio": 3,  # our choices: dry months give unstable ratios, and months
+    "min_month_mm": 1,  # with less rain than this in the reference period keep a ratio of 1
+}
+
+# NEX-GDDP-CMIP6 cells around Tigray on its own 0.25° grid (top-left corner, size)
+CMIP6_BOX = {"west": 36.0, "north": 15.5, "cell": 0.25, "width": 18, "height": 15}

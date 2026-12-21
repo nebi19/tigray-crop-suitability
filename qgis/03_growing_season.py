@@ -52,12 +52,13 @@ def to_chirps_grid(a):
     return row(j) * (1 - v) + row(j + 1) * v
 
 
-def daily_eto():
-    """Reference evapotranspiration (mm/day), Hargreaves with FAO-56 radiation, average year."""
+def daily_eto(warm_min=0, warm_max=0):
+    """Reference evapotranspiration (mm/day), Hargreaves with FAO-56 radiation, average year.
+    warm_min, warm_max: change in minimum and maximum temperature (°C), May to December."""
     t = gdal.Open(os.path.join(ROOT, "data/raw/era5_t_monthly.tif")).ReadAsArray()
     t = np.where(np.isfinite(t), t, np.nan)  # no data over the sea
     fix = (elevation(B) - to_chirps_grid(elevation(E))) * P.CLIMATE["lapse_rate_c_per_m"]
-    tmin, tmax = to_chirps_grid(t[:8]) + fix, to_chirps_grid(t[8:]) + fix
+    tmin, tmax = to_chirps_grid(t[:8]) + fix + warm_min, to_chirps_grid(t[8:]) + fix + warm_max
     lat = np.radians(B["north"] - B["cell"] * (np.arange(B["height"]) + 0.5))[:, None]
     mid = np.array([day(m, 15) for m in range(5, 13)])
     eto = []
