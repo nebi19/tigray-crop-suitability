@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why don't the apples fruit? Crop suitability in Tigray</title>
+<meta name="description" content="Where can apple and maize grow in Tigray, Ethiopia, today and around 2050? Interactive 1 km maps.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="panel">
+  <h1>Why don't the apples fruit?</h1>
+  <p class="lead">Where climate and land suit apple and maize in Tigray, Ethiopia, today and in 2041–2060.</p>
+
+  <form id="controls">
+    <fieldset><legend>Crop</legend><div class="seg">
+      <label><input type="radio" name="crop" value="apple" checked><span>Apple</span></label>
+      <label><input type="radio" name="crop" value="maize"><span>Maize</span></label></div></fieldset>
+    <fieldset><legend>Map</legend><div class="seg">
+      <label><input type="radio" name="view" value="class" checked><span>Suitability</span></label>
+      <label><input type="radio" name="view" value="climate"><span id="climate-name">Winter chill</span></label>
+      <label><input type="radio" name="view" value="change"><span>Change</span></label></div></fieldset>
+    <fieldset><legend>Period</legend><div class="seg">
+      <label><input type="radio" name="period" value="today" checked><span>Today</span></label>
+      <label><input type="radio" name="period" value="ssp245"><span>2050, medium emissions</span></label>
+      <label><input type="radio" name="period" value="ssp585"><span>2050, high emissions</span></label></div></fieldset>
+    <fieldset id="methods"><legend>Method</legend><div class="seg">
+      <label><input type="radio" name="method" value="limit" checked><span>Weakest link</span></label>
+      <label><input type="radio" name="method" value="ahp"><span>Weighted (AHP)</span></label></div></fieldset>
+  </form>
+
+  <section aria-live="polite">
+    <h2 id="title"></h2>
+    <table id="legend"><thead><tr><th scope="col">Class</th><th scope="col">Farmland, km²</th><th scope="col">Share</th></tr></thead><tbody></tbody></table>
+    <p id="note"></p>
+  </section>
+  <label class="slider">Map strength <input id="strength" type="range" min="20" max="100" value="85"></label>
+
+  <details>
+    <summary>Method, limits and sources</summary>
+    <p><b>Classes.</b> Each 1 km cell gets a score from 0 to 1 for climate, slope and soil. <i>Weakest link</i> uses the lowest score. <i>Weighted</i> uses an average with weights from pairwise comparison (AHP), so a good score can hide a bad one.</p>
+    <p><b>Winter chill</b> is the number of hours between 0 and 7.2 °C from November to February, mean of 2001–2024. <b>Growing season</b> is the length reached in four years out of five.</p>
+    <p><b>2050</b> means 2041–2060: the middle result of five climate models for SSP2-4.5 (medium) and SSP5-8.5 (high emissions).</p>
+    <p><b>Limits.</b> The maize map is not confirmed by field data: it did not agree with a 2021 satellite maize map, which itself disagreed with field visits. The weighted apple map changes strongly with the weights. Rain in 2050 differs a lot between models. Crop limits come from literature. A 1 km cell cannot show single fields, so this is not farm advice.</p>
+    <p><b>Data.</b> ERA5-Land and WorldCover (contain modified Copernicus information), CHIRPS, SRTM, SoilGrids 2.0 (ISRIC), NASA NEX-GDDP-CMIP6. Border: FAO GAUL 2015; it is not a statement on any disputed border.</p>
+  </details>
+</aside>
+<main id="map" aria-label="Map of Tigray"></main>
+<noscript>This map needs JavaScript.</noscript>
+<script src="lib/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
