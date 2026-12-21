@@ -1,0 +1,5 @@
+crop,method,S1_km2,S2_km2,S3_km2,N_km2,no_data_km2
+maize,limit,23,2364,11063,15030,1
+maize,ahp,2721,13528,6694,5537,1
+apple,limit,0,38,722,27720,1
+apple,ahp,44,1554,25953,929,1

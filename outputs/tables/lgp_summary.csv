@@ -1,0 +1,7 @@
+area,statistic,mean_days,below_85d_km2,from_85d_km2,from_105d_km2,from_130d_km2,from_145d_km2
+Tigray,rains_mean,88,22151,9478,20168,0,0
+Tigray,lgp_mean,99,16896,7789,20183,6089,840
+Tigray,lgp_p20,85,21274,7633,20257,2591,42
+farmed cells,rains_mean,84,15191,4529,8761,0,0
+farmed cells,lgp_mean,96,11643,4643,8666,2929,600
+farmed cells,lgp_p20,81,14566,3677,8529,1670,39
