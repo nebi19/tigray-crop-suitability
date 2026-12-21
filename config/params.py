@@ -26,6 +26,7 @@ DATA = {
     "era5_daily": "ECMWF/ERA5_LAND/DAILY_AGGR",
     "chirps": "UCSB-CHG/CHIRPS/DAILY",
     "cmip6": "NASA/GDDP-CMIP6",
+    "worldcereal": "ESA/WorldCereal/2021/MODELS/v100",  # validation only
     "soil": {
         "ph": "projects/soilgrids-isric/phh2o_mean",
         "clay": "projects/soilgrids-isric/clay_mean",
@@ -158,3 +159,5 @@ FUTURE = {
 
 # NEX-GDDP-CMIP6 cells around Tigray on its own 0.25° grid (top-left corner, size)
 CMIP6_BOX = {"west": 36.0, "north": 15.5, "cell": 0.25, "width": 18, "height": 15}
+
+SENSITIVITY = {"weight_change": 0.20, "runs": 1000, "seed": 1, "cropland_fractions": [0.05, 0.10, 0.20]}

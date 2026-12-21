@@ -1,0 +1,45 @@
+crop,test,S1_S2_km2,S1_S2_change_pct,same_class_pct
+maize,main map,16249,0,100
+maize,season weight -20%,18050,11.1,81.9
+maize,season weight +20%,14934,-8.1,86.7
+maize,rain weight -20%,15560,-4.2,92.7
+maize,rain weight +20%,16956,4.4,92.9
+maize,temp weight -20%,15834,-2.6,94.6
+maize,temp weight +20%,16642,2.4,93.5
+maize,slope weight -20%,16441,1.2,96.2
+maize,slope weight +20%,16041,-1.3,96.2
+maize,texture weight -20%,15962,-1.8,96.1
+maize,texture weight +20%,16529,1.7,96.1
+maize,ph weight -20%,16127,-0.8,98.1
+maize,ph weight +20%,16392,0.9,98.1
+maize,"all weights random, lowest 5 %",15196,-6.5,86.4
+maize,"all weights random, median",16282,0.2,93.6
+maize,"all weights random, highest 5 %",17593,8.3,97.3
+maize,"ahp, farmed from 5% cropland",19575,,59.4 % of 32947 km2
+maize,"ahp, farmed from 10% cropland",16249,,57.1 % of 28480 km2
+maize,"ahp, farmed from 20% cropland",12175,,54.2 % of 22452 km2
+maize,"limit, farmed from 5% cropland",2789,,8.5 % of 32947 km2
+maize,"limit, farmed from 10% cropland",2387,,8.4 % of 28480 km2
+maize,"limit, farmed from 20% cropland",1867,,8.3 % of 22452 km2
+apple,main map,1598,0,100
+apple,chill weight -20%,10848,578.8,64.8
+apple,chill weight +20%,1063,-33.5,79.1
+apple,temp weight -20%,1334,-16.5,93.7
+apple,temp weight +20%,2026,26.8,96.7
+apple,rain weight -20%,1429,-10.6,96.8
+apple,rain weight +20%,1911,19.6,97.7
+apple,slope weight -20%,1573,-1.6,97.7
+apple,slope weight +20%,1645,2.9,98.8
+apple,texture weight -20%,1510,-5.5,98.9
+apple,texture weight +20%,1717,7.4,99.0
+apple,ph weight -20%,1587,-0.7,99.4
+apple,ph weight +20%,1613,0.9,99.2
+apple,"all weights random, lowest 5 %",1220,-23.7,85.4
+apple,"all weights random, median",1606,0.5,95.7
+apple,"all weights random, highest 5 %",4874,205.0,98.9
+apple,"ahp, farmed from 5% cropland",1693,,5.1 % of 32947 km2
+apple,"ahp, farmed from 10% cropland",1598,,5.6 % of 28480 km2
+apple,"ahp, farmed from 20% cropland",1369,,6.1 % of 22452 km2
+apple,"limit, farmed from 5% cropland",38,,0.1 % of 32947 km2
+apple,"limit, farmed from 10% cropland",38,,0.1 % of 28480 km2
+apple,"limit, farmed from 20% cropland",37,,0.2 % of 22452 km2

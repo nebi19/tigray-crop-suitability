@@ -102,16 +102,16 @@ def pixels(img, box):
     })
 
 
-def _fetch_block(img, col, row, folder):
-    """One BLOCK x BLOCK piece of the project grid as a GeoTIFF file."""
+def _fetch_block(img, col, row, folder, size):
+    """One size x size piece of the project grid as a GeoTIFF file."""
     x0, y0 = P.GRID["origin"]
     r = P.GRID["scale"]
     data = ee.data.computePixels({
         "expression": img,
         "fileFormat": "GEO_TIFF",
         "grid": {
-            "dimensions": {"width": min(BLOCK, P.GRID["width"] - col),
-                           "height": min(BLOCK, P.GRID["height"] - row)},
+            "dimensions": {"width": min(size, P.GRID["width"] - col),
+                           "height": min(size, P.GRID["height"] - row)},
             "affineTransform": {"scaleX": r, "shearX": 0, "translateX": x0 + col * r,
                                 "shearY": 0, "scaleY": -r, "translateY": y0 - row * r},
             "crsCode": P.GRID["crs"],
@@ -123,17 +123,17 @@ def _fetch_block(img, col, row, folder):
     return path
 
 
-def download(img, path, names):
+def download(img, path, names, block=BLOCK):
     """Save an image as a GeoTIFF on the project grid, cut to Tigray.
     Fetched in blocks (Earth Engine limits the size of one request), then joined
     and clipped with the same boundary file and gdalwarp clip as the qgis/ scripts."""
     img = img.toFloat().unmask(NODATA)
-    cells = [(c, r) for r in range(0, P.GRID["height"], BLOCK)
-             for c in range(0, P.GRID["width"], BLOCK)]
+    cells = [(c, r) for r in range(0, P.GRID["height"], block)
+             for c in range(0, P.GRID["width"], block)]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         with ThreadPoolExecutor(6) as pool:
-            parts = list(pool.map(lambda cr: _fetch_block(img, *cr, tmp), cells))
+            parts = list(pool.map(lambda cr: _fetch_block(img, *cr, tmp, block), cells))
         x, y = P.GRID["origin"]
         r = P.GRID["scale"]
         subprocess.run(
