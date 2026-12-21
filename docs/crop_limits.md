@@ -1,7 +1,7 @@
 # Crop limits and their sources
 
 Limits proposed for the suitability step. "Start" is the value in the project requirements.
-**Bold** marks a proposed change. Status: proposed, not yet used in the maps.
+Limits used in the suitability maps (step 04). "Start" is the value in the first project plan; **bold** marks where the literature led to a different value.
 
 ## Maize
 

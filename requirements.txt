@@ -1,0 +1,2 @@
+earthengine-api==1.7.57
+# The qgis/ scripts use the system Python with GDAL 3.8 and numpy (they come with QGIS 3.34).
